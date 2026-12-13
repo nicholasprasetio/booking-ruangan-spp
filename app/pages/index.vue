@@ -8,11 +8,59 @@
             {{ tr('Pilih tanggal, cek ruangan yang tersedia, lalu lanjutkan pengajuan tanpa perlu registrasi.', 'Choose a date, check available rooms, then continue the request without registration.') }}
           </p>
         </div>
-        <!-- <NuxtLink to="/auth/login" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-gray-200 text-gray-700 font-semibold hover:bg-gray-50 transition">
-          <Icon name="mdi:login" />
-          {{ tr('Login Admin/User', 'Admin/User Login') }}
-        </NuxtLink> -->
       </div>
+
+      <!-- Banner akun internal: supaya seksi/kategorial tahu harus login dulu, bukan isi form eksternal -->
+      <ClientOnly>
+        <div
+          v-if="!auth.isLoggedIn.value"
+          class="mb-6 rounded-2xl border-2 border-indigo-200 bg-gradient-to-r from-indigo-50 to-sky-50 p-5 shadow-sm"
+        >
+          <div class="flex flex-col md:flex-row md:items-center gap-4">
+            <div class="flex items-start gap-4 flex-1">
+              <div class="shrink-0 inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600 text-white shadow">
+                <Icon name="mdi:account-group" class="text-3xl" />
+              </div>
+              <div>
+                <h2 class="text-lg font-bold text-indigo-900">
+                  {{ tr('Seksi / Kategorial? Masuk ke Akun Internal dulu', 'Section / Category group? Sign in to your Internal Account first') }}
+                </h2>
+                <p class="mt-1 text-sm text-indigo-800/90">
+                  {{ tr(
+                    'Jika seksi atau kategorial Anda sudah diberikan akun internal, silakan masuk dengan ID dan password Anda untuk booking ruangan. Form di bawah ini khusus untuk pemohon eksternal / umum.',
+                    'If your section or category group already has an internal account, sign in with your ID and password to book a room. The form below is only for external / public requests.'
+                  ) }}
+                </p>
+              </div>
+            </div>
+            <NuxtLink
+              to="/auth/login"
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold shadow hover:bg-indigo-700 transition"
+            >
+              <Icon name="mdi:account-key" class="text-xl" />
+              {{ tr('Masuk Akun Internal', 'Internal Account Login') }}
+            </NuxtLink>
+          </div>
+        </div>
+        <div
+          v-else
+          class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 flex flex-col sm:flex-row sm:items-center gap-3"
+        >
+          <div class="flex items-center gap-3 flex-1 text-emerald-800">
+            <Icon name="mdi:account-check" class="text-2xl shrink-0" />
+            <span class="text-sm font-medium">
+              {{ tr('Anda sudah masuk dengan akun internal. Booking ruangan dilakukan dari panel.', 'You are signed in with an internal account. Book rooms from the panel.') }}
+            </span>
+          </div>
+          <NuxtLink
+            to="/user/book-room"
+            class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition"
+          >
+            <Icon name="mdi:calendar-plus" />
+            {{ tr('Buka Panel Booking', 'Open Booking Panel') }}
+          </NuxtLink>
+        </div>
+      </ClientOnly>
 
       <div class="grid grid-cols-1 xl:grid-cols-[340px_1fr] gap-6">
         <aside class="bg-white rounded-2xl shadow border border-gray-100 p-5 h-fit">
@@ -171,6 +219,8 @@ import type { PaginationMeta } from '~/models/pagination'
 import { fetchPublicRoomAvailability } from '~/services/publicBooking'
 
 const { tr } = useAppLocale()
+const auth = useAuth()
+onMounted(() => auth.loadFromStorage())
 
 const loading = ref(false)
 const error = ref<string | null>(null)

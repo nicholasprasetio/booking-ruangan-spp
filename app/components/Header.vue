@@ -3,8 +3,8 @@
     <nav class="container mx-auto px-4 py-4">
       <div class="flex items-center justify-between">
         <!-- Logo and Parish Name -->
-        <NuxtLink to="/" class="flex items-center space-x-3 hover:opacity-80 transition">
-          <img src="/logo.png" :alt="tr('Logo Paroki Mangga Besar', 'Mangga Besar Parish Logo')" class="h-12"/>
+        <NuxtLink to="/" class="flex items-center space-x-3 hover:opacity-80 transition min-w-0">
+          <img src="/logo.png" :alt="tr('Logo Paroki Mangga Besar', 'Mangga Besar Parish Logo')" class="h-10 md:h-12"/>
         </NuxtLink>
 
         <!-- Desktop Navigation -->
@@ -51,23 +51,46 @@
               <template v-else>
                 <NuxtLink
                   to="/auth/login"
-                  class="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition shadow-md"
+                  class="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition shadow-md"
                   active-class="text-sky-600"
                 >
-                  {{ tr('Masuk', 'Login') }}
+                  <Icon name="mdi:account-key" class="text-lg" />
+                  {{ tr('Masuk Akun Internal', 'Internal Account Login') }}
                 </NuxtLink>
               </template>
             </div>
           </ClientOnly>
         </div>
 
-        <!-- Mobile Menu Button -->
-        <button 
-          @click="mobileMenuOpen = !mobileMenuOpen" 
-          class="md:hidden text-gray-700 hover:text-sky-600 transition flex align-center"
-        >
-          <Icon :name="mobileMenuOpen ? 'mdi:close' : 'mdi:menu'" class="text-3xl" />
-        </button>
+        <!-- Mobile: tombol akun internal selalu terlihat (tidak tersembunyi di menu strip 3) -->
+        <div class="md:hidden flex items-center gap-2 shrink-0">
+          <ClientOnly>
+            <NuxtLink
+              v-if="!auth.isLoggedIn.value"
+              to="/auth/login"
+              class="inline-flex items-center gap-1.5 whitespace-nowrap bg-blue-600 text-white px-3 py-2 rounded-full text-sm font-semibold shadow-md hover:bg-blue-700 transition"
+              @click="mobileMenuOpen = false"
+            >
+              <Icon name="mdi:account-key" class="text-lg" />
+              {{ tr('Akun Internal', 'Internal Login') }}
+            </NuxtLink>
+            <NuxtLink
+              v-else
+              to="/user/book-room"
+              class="inline-flex items-center gap-1.5 whitespace-nowrap bg-blue-600 text-white px-3 py-2 rounded-full text-sm font-semibold shadow-md hover:bg-blue-700 transition"
+              @click="mobileMenuOpen = false"
+            >
+              <Icon name="mdi:view-dashboard" class="text-lg" />
+              {{ tr('Panel', 'Panel') }}
+            </NuxtLink>
+          </ClientOnly>
+          <button
+            @click="mobileMenuOpen = !mobileMenuOpen"
+            class="text-gray-700 hover:text-sky-600 transition flex align-center"
+          >
+            <Icon :name="mobileMenuOpen ? 'mdi:close' : 'mdi:menu'" class="text-3xl" />
+          </button>
+        </div>
       </div>
 
       <!-- Mobile Navigation -->
@@ -123,7 +146,7 @@
               class="block w-full text-center bg-sky-600 text-white px-6 py-2 rounded-full hover:bg-sky-700 transition shadow-md"
               @click="mobileMenuOpen = false"
             >
-              {{ tr('Masuk', 'Login') }}
+              {{ tr('Masuk Akun Internal', 'Internal Account Login') }}
             </NuxtLink>
           </template>
         </ClientOnly>

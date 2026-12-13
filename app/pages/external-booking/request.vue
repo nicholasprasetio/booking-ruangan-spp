@@ -12,6 +12,22 @@
         </div>
       </div>
 
+      <div class="mb-6 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex items-start gap-3 flex-1 text-indigo-900">
+          <Icon name="mdi:account-group" class="text-2xl shrink-0 mt-0.5" />
+          <span class="text-sm">
+            {{ tr('Form ini untuk pemohon eksternal / umum. Seksi atau kategorial yang sudah punya akun internal silakan booking lewat akun internal.', 'This form is for external / public requests. Sections or category groups with an internal account should book through their internal account.') }}
+          </span>
+        </div>
+        <NuxtLink
+          to="/auth/login"
+          class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"
+        >
+          <Icon name="mdi:account-key" />
+          {{ tr('Masuk Akun Internal', 'Internal Account Login') }}
+        </NuxtLink>
+      </div>
+
       <div v-if="loading" class="bg-white rounded-2xl shadow border border-gray-100 p-10 text-center text-gray-600">
         {{ tr('Memuat data pengajuan...', 'Loading request data...') }}
       </div>

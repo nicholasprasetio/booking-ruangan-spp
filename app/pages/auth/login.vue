@@ -9,7 +9,8 @@
           <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-100 mb-4">
             <Icon name="mdi:lock" class="text-3xl text-indigo-600" />
           </div>
-          <h1 class="text-2xl font-bold text-gray-900">{{ tr('Masuk', 'Login') }}</h1>
+          <h1 class="text-2xl font-bold text-gray-900">{{ tr('Masuk Akun Internal', 'Internal Account Login') }}</h1>
+          <p class="text-sm text-gray-600 mt-1">{{ tr('Khusus seksi / kategorial & pengurus yang sudah memiliki akun internal.', 'For sections / category groups & staff who already have an internal account.') }}</p>
           <p class="text-sm text-gray-600 mt-1">{{ tr('Masuk menggunakan email, no HP, atau username', 'Sign in with email, phone, or username') }}</p>
         </div>
 
@@ -89,7 +90,7 @@ const showPassword = ref(false)
 onMounted(() => {
   auth.loadFromStorage()
   if (auth.isLoggedIn.value) {
-    const redirect = (route.query.redirect as string) || '/room-management'
+    const redirect = (route.query.redirect as string) || '/user/book-room'
     navigateTo(redirect)
   }
 })
