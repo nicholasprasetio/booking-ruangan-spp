@@ -45,7 +45,7 @@
                   to="/user/book-room"
                   class="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition shadow-md"
                 >
-                  {{ tr('Panel Admin', 'Admin Panel') }}
+                  {{ tr('Buka Panel', 'Open Panel') }}
                 </NuxtLink>
               </template>
               <template v-else>
@@ -133,11 +133,11 @@
         <ClientOnly>
           <template v-if="auth.isLoggedIn.value">
             <NuxtLink
-              to="/admin/rooms"
+              to="/user/book-room"
               class="block w-full text-center bg-sky-600 text-white px-6 py-2 rounded-full hover:bg-sky-700 transition shadow-md"
               @click="mobileMenuOpen = false"
             >
-              {{ tr('Panel Admin', 'Admin Panel') }}
+              {{ tr('Buka Panel', 'Open Panel') }}
             </NuxtLink>
           </template>
           <template v-else>
