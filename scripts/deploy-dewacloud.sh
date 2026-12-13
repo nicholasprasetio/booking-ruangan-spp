@@ -10,6 +10,7 @@ set -euo pipefail
 
 APP_DIR="${APP_DIR:-/home/jelastic/ROOT}"
 APP_PORT="${APP_PORT:-3001}"
+PM2_APP="${PM2_APP:-booking-room}"   # hanya app ini yang di-reload (jangan ganggu app lain di node yang sama)
 TS=$(date +%Y%m%d-%H%M%S)
 BACKUP_DIR="${BACKUP_BASE:-/home/jelastic}/backup-deploy-$TS"
 
@@ -62,7 +63,7 @@ if ! npx nuxt build; then
 fi
 
 echo "== 6/6 Restart aplikasi (pm2)"
-pm2 reload all || pm2 restart all
+pm2 reload "$PM2_APP" || pm2 restart "$PM2_APP"
 sleep 5
 
 UPLOADS_AFTER=$(find uploads -type f 2>/dev/null | wc -l)
@@ -74,4 +75,4 @@ echo "File uploads sebelum/sesudah : $UPLOADS_BEFORE / $UPLOADS_AFTER"
 echo "Backup                       : $BACKUP_DIR"
 echo
 echo "Rollback manual bila perlu:"
-echo "  cd $APP_DIR && git reset --hard $OLD_COMMIT && rm -rf .output && cp -a $BACKUP_DIR/.output .output && pm2 reload all"
+echo "  cd $APP_DIR && git reset --hard $OLD_COMMIT && rm -rf .output && cp -a $BACKUP_DIR/.output .output && pm2 reload $PM2_APP"
